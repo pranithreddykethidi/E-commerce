@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSphere | Next-Gen E-Commerce Experience</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-content">
+      <span>✨ <strong>Limited Offer:</strong> Use promo code <span class="promo-pill">SAVE10</span> for 10% off or <span class="promo-pill">SUPER20</span> over $100! Free shipping above $50.</span>
+      <div class="announcement-links">
+        <a href="#track-order" onclick="openOrderTrackerModal()">Track Order</a>
+        <span class="sep">•</span>
+        <a href="#admin" onclick="switchView('admin')">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand-group" onclick="switchView('store')">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ShopSphere</span>
+          <span class="brand-tag">PREMIUM STORE</span>
+        </div>
+      </div>
+
+      <!-- Quick Search Bar in Header -->
+      <div class="header-search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="nav-search-input" placeholder="Search 4K monitors, leather bags, headphones..." oninput="handleSearch(this.value)">
+        <button id="clear-search-btn" class="clear-btn hidden" onclick="clearSearch()">&times;</button>
+      </div>
+
+      <!-- Actions: View Toggle, Wishlist, Cart -->
+      <nav class="header-actions">
+        <button id="view-store-btn" class="nav-btn active" onclick="switchView('store')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          <span>Store</span>
+        </button>
+        <button id="view-admin-btn" class="nav-btn" onclick="switchView('admin')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Admin</span>
+        </button>
+        <button class="icon-btn" onclick="openWishlistModal()" title="View Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span id="wishlist-badge" class="badge">0</span>
+        </button>
+        <button class="cart-trigger-btn" onclick="toggleCartDrawer(true)">
+          <div class="cart-icon-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span id="cart-badge" class="badge">0</span>
+          </div>
+          <span id="cart-nav-total" class="cart-nav-amount">$0.00</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- STOREFRONT VIEW -->
+  <main id="storefront-view" class="view active">
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="hero-tag">NEW COLLECTION 2026</span>
+          <h1 class="hero-title">Precision Gear &amp; Modern Essentials.</h1>
+          <p class="hero-subtitle">Discover masterfully engineered tech, elevated apparel, and minimal living goods crafted for your finest moments.</p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" onclick="scrollToProducts()">
+              <span>Explore Products</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button class="btn btn-outline" onclick="filterByFeatured()">
+              <span>Featured Deals</span>
+            </button>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span>Free Shipping Over $50</span>
+            </div>
+            <div class="perk-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>30-Day Money-Back Guarantee</span>
+            </div>
+            <div class="perk-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              <span>Instant Support 24/7</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card-featured">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Apex ANC Headphones">
+            <div class="featured-badge-float">
+              <span class="badge-label">Spotlight</span>
+              <span class="badge-title">Apex ANC Studio</span>
+              <span class="badge-price">$249.99 <del>$299.99</del></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Bar -->
+    <section class="category-strip">
+      <div class="container">
+        <div id="category-pills" class="category-pills-wrapper">
+          <!-- Filled dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section with Sidebar Filters and Product Grid -->
+    <section id="catalog-section" class="catalog-section">
+      <div class="container catalog-layout">
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar">
+          <div class="sidebar-header">
+            <h3>Filters</h3>
+            <button class="reset-link" onclick="resetAllFilters()">Reset</button>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="filter-group">
+            <label class="filter-title">Price Range</label>
+            <div class="price-slider-wrapper">
+              <input type="range" id="price-range" min="0" max="1500" step="25" value="1500" oninput="handlePriceRangeChange(this.value)">
+              <div class="price-display">
+                <span>$0</span>
+                <span id="price-range-label" class="current-price-val">Up to $1500</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="filter-group">
+            <label class="filter-title">Customer Rating</label>
+            <div class="rating-filter-options">
+              <label class="filter-radio">
+                <input type="radio" name="rating-filter" value="" checked onchange="handleRatingFilter(this.value)">
+                <span>All Ratings</span>
+              </label>
+              <label class="filter-radio">
+                <input type="radio" name="rating-filter" value="4.8" onchange="handleRatingFilter(this.value)">
+                <span>4.8 ★ &amp; above</span>
+              </label>
+              <label class="filter-radio">
+                <input type="radio" name="rating-filter" value="4.6" onchange="handleRatingFilter(this.value)">
+                <span>4.6 ★ &amp; above</span>
+              </label>
+              <label class="filter-radio">
+                <input type="radio" name="rating-filter" value="4.0" onchange="handleRatingFilter(this.value)">
+                <span>4.0 ★ &amp; above</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Availability Filter -->
+          <div class="filter-group">
+            <label class="filter-title">Availability</label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="instock-checkbox" onchange="handleInStockFilter(this.checked)">
+              <span>In Stock Only</span>
+            </label>
+          </div>
+
+          <!-- Quick Promos Box -->
+          <div class="promo-box">
+            <h4>Available Coupons</h4>
+            <div class="promo-item" onclick="applyPromoShortcut('SAVE10')">
+              <span class="code">SAVE10</span>
+              <span class="desc">10% off any order</span>
+            </div>
+            <div class="promo-item" onclick="applyPromoShortcut('SUPER20')">
+              <span class="code">SUPER20</span>
+              <span class="desc">20% off orders > $100</span>
+            </div>
+            <div class="promo-item" onclick="applyPromoShortcut('FREESHIP')">
+              <span class="code">FREESHIP</span>
+              <span class="desc">Free shipping</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid Area -->
+        <div class="catalog-main">
+          <!-- Toolbar (Count & Sorting) -->
+          <div class="catalog-toolbar">
+            <div class="results-count">
+              Showing <span id="product-count-label">0</span> products
+              <span id="active-category-label" class="filter-indicator"></span>
+            </div>
+            <div class="sort-wrapper">
+              <label for="sort-select">Sort by:</label>
+              <select id="sort-select" onchange="handleSortChange(this.value)">
+                <option value="featured">Featured &amp; Best Sellers</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Highest Rated</option>
+                <option value="newest">Newest Arrivals</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div id="products-grid" class="products-grid">
+            <!-- Cards rendered dynamically -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">🔍</div>
+            <h3>No products found</h3>
+            <p>Try adjusting your search terms or clearing your selected filters.</p>
+            <button class="btn btn-outline" onclick="resetAllFilters()">Reset All Filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN MANAGEMENT PORTAL VIEW -->
+  <main id="admin-view" class="view">
+    <div class="container admin-container">
+      <div class="admin-header">
+        <div>
+          <span class="admin-tag">STORE MANAGEMENT</span>
+          <h1 class="admin-title">ShopSphere Executive Dashboard</h1>
+        </div>
+        <div class="admin-actions-bar">
+          <button class="btn btn-primary" onclick="openAddProductModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Add New Product</span>
+          </button>
+          <button class="btn btn-outline" onclick="resetDatabase()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span>Reset Demo DB</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Analytics Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon revenue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </div>
+          <div class="kpi-details">
+            <span class="kpi-label">Total Revenue</span>
+            <span id="kpi-revenue" class="kpi-value">$0.00</span>
+            <span class="kpi-subtext positive">↑ 18.4% vs last week</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon orders">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          </div>
+          <div class="kpi-details">
+            <span class="kpi-label">Total Orders</span>
+            <span id="kpi-orders" class="kpi-value">0</span>
+            <span class="kpi-subtext">Active Store Flow</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon products">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          </div>
+          <div class="kpi-details">
+            <span class="kpi-label">Live Catalog Products</span>
+            <span id="kpi-products" class="kpi-value">0</span>
+            <span class="kpi-subtext" id="kpi-lowstock-sub">0 items low stock</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon aov">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          </div>
+          <div class="kpi-details">
+            <span class="kpi-label">Avg. Order Value (AOV)</span>
+            <span id="kpi-aov" class="kpi-value">$0.00</span>
+            <span class="kpi-subtext">Per checkout</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tabs: Products vs Orders -->
+      <div class="admin-tab-nav">
+        <button id="admin-tab-orders" class="admin-tab-btn active" onclick="switchAdminTab('orders')">
+          Recent Orders (<span id="admin-orders-count">0</span>)
+        </button>
+        <button id="admin-tab-products" class="admin-tab-btn" onclick="switchAdminTab('products')">
+          Inventory &amp; Products (<span id="admin-products-count">0</span>)
+        </button>
+      </div>
+
+      <!-- Orders Section -->
+      <div id="admin-orders-panel" class="admin-panel active">
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Customer Orders</h3>
+            <span class="table-sub">Live management of order fulfillment and tracking</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Update Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table-body">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Section -->
+      <div id="admin-products-panel" class="admin-panel">
+        <div class="table-card">
+          <div class="table-header flex-between">
+            <div>
+              <h3>Products Catalog Management</h3>
+              <span class="table-sub">Add, edit, or adjust inventory and pricing</span>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Rating</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer-overlay" class="drawer-overlay" onclick="toggleCartDrawer(false)"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <h3>Shopping Cart</h3>
+        <span id="drawer-item-count" class="drawer-count">0 items</span>
+      </div>
+      <button class="close-drawer-btn" onclick="toggleCartDrawer(false)">&times;</button>
+    </div>
+
+    <!-- Free shipping progress bar -->
+    <div class="shipping-progress-box">
+      <div class="shipping-text" id="shipping-progress-text">Add $50.00 more to get FREE shipping!</div>
+      <div class="progress-track">
+        <div id="shipping-progress-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart items list -->
+    <div id="cart-items-container" class="cart-items-list">
+      <!-- Items generated dynamically -->
+    </div>
+
+    <!-- Cart Empty State -->
+    <div id="cart-empty-view" class="cart-empty hidden">
+      <div class="empty-cart-icon">🛒</div>
+      <h4>Your cart is empty</h4>
+      <p>Browse our catalog to discover incredible products.</p>
+      <button class="btn btn-primary" onclick="toggleCartDrawer(false); scrollToProducts()">Start Shopping</button>
+    </div>
+
+    <!-- Drawer Footer / Summary -->
+    <div id="cart-footer" class="drawer-footer">
+      <!-- Promo code field -->
+      <div class="coupon-section">
+        <div class="coupon-input-group">
+          <input type="text" id="coupon-code-input" placeholder="Promo code (e.g. SAVE10)" uppercase>
+          <button class="btn btn-sm btn-outline" onclick="applyCouponFromCart()">Apply</button>
+        </div>
+        <div id="applied-coupon-tag" class="applied-coupon-tag hidden">
+          <span id="applied-coupon-label"></span>
+          <button class="remove-coupon-btn" onclick="removeCoupon()">&times;</button>
+        </div>
+      </div>
+
+      <!-- Cost breakdown -->
+      <div class="price-breakdown">
+        <div class="breakdown-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="breakdown-row discount-row hidden" id="discount-breakdown-row">
+          <span>Promo Discount</span>
+          <span id="cart-discount" class="text-success">-$0.00</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Estimated Shipping</span>
+          <span id="cart-shipping">Free</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Estimated Tax (8%)</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="breakdown-row total-row">
+          <span>Total</span>
+          <span id="cart-total" class="cart-total-amount">$0.00</span>
+        </div>
+      </div>
+
+      <button id="checkout-btn" class="btn btn-primary btn-block checkout-action-btn" onclick="openCheckoutModal()">
+        <span>Proceed to Checkout</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Details Modal -->
+  <div id="product-modal" class="modal-overlay hidden" onclick="handleModalOverlayClick(event, 'product-modal')">
+    <div class="modal-dialog product-modal-dialog">
+      <button class="modal-close-btn" onclick="closeProductModal()">&times;</button>
+      <div id="product-modal-content" class="product-modal-body">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-step Checkout Modal -->
+  <div id="checkout-modal" class="modal-overlay hidden" onclick="handleModalOverlayClick(event, 'checkout-modal')">
+    <div class="modal-dialog checkout-modal-dialog">
+      <button class="modal-close-btn" onclick="closeCheckoutModal()">&times;</button>
+      <div class="checkout-container">
+        <!-- Checkout Steps Header -->
+        <div class="checkout-steps">
+          <div class="step-item active" id="step-pill-1">
+            <span class="step-num">1</span>
+            <span class="step-text">Shipping</span>
+          </div>
+          <div class="step-divider"></div>
+          <div class="step-item" id="step-pill-2">
+            <span class="step-num">2</span>
+            <span class="step-text">Payment</span>
+          </div>
+          <div class="step-divider"></div>
+          <div class="step-item" id="step-pill-3">
+            <span class="step-num">3</span>
+            <span class="step-text">Review</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Customer & Shipping Details -->
+        <div id="checkout-step-1" class="checkout-step-content active">
+          <h3>Shipping Address</h3>
+          <form id="shipping-form" onsubmit="goToCheckoutStep(2); return false;">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="cust-name" required placeholder="e.g. John Doe" value="Sarah Jenkins">
+              </div>
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" id="cust-email" required placeholder="john@example.com" value="sarah.jenkins@example.com">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="cust-phone" placeholder="+1 (555) 000-0000" value="+1 (555) 234-5678">
+              </div>
+              <div class="form-group">
+                <label>Street Address *</label>
+                <input type="text" id="cust-address" required placeholder="123 Main Street" value="742 Evergreen Terrace">
+              </div>
+            </div>
+            <div class="form-row three-col">
+              <div class="form-group">
+                <label>City *</label>
+                <input type="text" id="cust-city" required placeholder="Seattle" value="Seattle">
+              </div>
+              <div class="form-group">
+                <label>State / Region *</label>
+                <input type="text" id="cust-state" required placeholder="WA" value="WA">
+              </div>
+              <div class="form-group">
+                <label>Postal Code *</label>
+                <input type="text" id="cust-zip" required placeholder="98101" value="98101">
+              </div>
+            </div>
+
+            <!-- Shipping Speed Choice -->
+            <div class="form-group mt-3">
+              <label>Delivery Option</label>
+              <div class="shipping-options-grid">
+                <label class="shipping-option-card">
+                  <input type="radio" name="shipping-speed" value="Standard Shipping" checked onchange="updateShippingMethod(this.value)">
+                  <div class="option-info">
+                    <strong>Standard Delivery</strong>
+                    <span>3 - 5 business days</span>
+                  </div>
+                  <span class="option-price" id="shipping-opt-price">Free</span>
+                </label>
+                <label class="shipping-option-card">
+                  <input type="radio" name="shipping-speed" value="Express Priority ($15)" onchange="updateShippingMethod(this.value)">
+                  <div class="option-info">
+                    <strong>Express Priority</strong>
+                    <span>1 - 2 business days</span>
+                  </div>
+                  <span class="option-price">$15.00</span>
+                </label>
+                <label class="shipping-option-card">
+                  <input type="radio" name="shipping-speed" value="Overnight Rush ($25)" onchange="updateShippingMethod(this.value)">
+                  <div class="option-info">
+                    <strong>Overnight Rush</strong>
+                    <span>Next day guaranteed</span>
+                  </div>
+                  <span class="option-price">$25.00</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" class="btn btn-outline" onclick="closeCheckoutModal()">Cancel</button>
+              <button type="submit" class="btn btn-primary">Continue to Payment →</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment Method -->
+        <div id="checkout-step-2" class="checkout-step-content">
+          <h3>Payment Method</h3>
+          <div class="payment-tabs">
+            <button type="button" class="payment-tab active" onclick="selectPaymentTab('card')">Credit / Debit Card</button>
+            <button type="button" class="payment-tab" onclick="selectPaymentTab('upi')">UPI / QR Code</button>
+            <button type="button" class="payment-tab" onclick="selectPaymentTab('cod')">Cash on Delivery</button>
+          </div>
+
+          <!-- Card Form -->
+          <div id="payment-card-panel" class="payment-panel active">
+            <!-- Simulated Credit Card Visual -->
+            <div class="credit-card-preview">
+              <div class="card-chip"></div>
+              <div class="card-num-preview" id="card-num-preview">•••• •••• •••• 4242</div>
+              <div class="card-meta-preview">
+                <div>
+                  <span class="label">CARD HOLDER</span>
+                  <span id="card-holder-preview">SARAH JENKINS</span>
+                </div>
+                <div>
+                  <span class="label">EXPIRES</span>
+                  <span id="card-exp-preview">12/28</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group mt-3">
+              <label>Card Number</label>
+              <input type="text" id="pay-card-num" placeholder="4242 4242 4242 4242" value="4242 •••• •••• 4242" oninput="updateCardPreview()">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiration Date</label>
+                <input type="text" id="pay-card-exp" placeholder="MM/YY" value="12/28" oninput="updateCardPreview()">
+              </div>
+              <div class="form-group">
+                <label>Security Code (CVV)</label>
+                <input type="password" id="pay-card-cvv" placeholder="•••" value="888" maxlength="4">
+              </div>
+            </div>
+          </div>
+
+          <!-- UPI Panel -->
+          <div id="payment-upi-panel" class="payment-panel">
+            <div class="upi-box">
+              <div class="upi-qr">
+                <svg width="120" height="120" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 0h-4v2h2v4h-2v2h4v-4h2v-2h-2v-2zm2 6h2v2h-2v-2zm-6-2h2v2h-2v-2zm6-8h-4v2h4v-2zm-6 2h2v2h-2v-2zm4 2h2v2h-2v-2z"></path>
+                </svg>
+              </div>
+              <p>Scan with Google Pay, PhonePe, or any UPI app to complete instant payment.</p>
+              <input type="text" id="pay-upi-id" placeholder="yourname@okhdfcbank" value="sarah@okaxis" class="upi-input">
+            </div>
+          </div>
+
+          <!-- COD Panel -->
+          <div id="payment-cod-panel" class="payment-panel">
+            <div class="cod-box">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+              <p>Pay with cash or card upon package delivery. A small courier verification pin will be sent to your phone upon arrival.</p>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" onclick="goToCheckoutStep(1)">← Back to Shipping</button>
+            <button type="button" class="btn btn-primary" onclick="goToCheckoutStep(3)">Review Order →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review & Place Order -->
+        <div id="checkout-step-3" class="checkout-step-content">
+          <h3>Review &amp; Place Order</h3>
+          
+          <div class="review-grid">
+            <div class="review-card">
+              <h4>Shipping To</h4>
+              <p id="review-customer-name"><strong>Sarah Jenkins</strong></p>
+              <p id="review-customer-address">742 Evergreen Terrace, Seattle, WA 98101</p>
+              <p id="review-customer-email">sarah.jenkins@example.com</p>
+              <button class="text-btn" onclick="goToCheckoutStep(1)">Edit</button>
+            </div>
+            <div class="review-card">
+              <h4>Payment</h4>
+              <p id="review-payment-method"><strong>Credit Card</strong></p>
+              <p>Ending in •••• 4242</p>
+              <p id="review-shipping-method">Standard Shipping</p>
+              <button class="text-btn" onclick="goToCheckoutStep(2)">Edit</button>
+            </div>
+          </div>
+
+          <div class="review-items-card">
+            <h4>Ordered Items</h4>
+            <div id="review-items-list" class="review-items-list">
+              <!-- Dynamically populated -->
+            </div>
+            <div class="review-totals">
+              <div class="breakdown-row"><span>Subtotal:</span><span id="review-subtotal">$0.00</span></div>
+              <div class="breakdown-row discount-row hidden" id="review-discount-row"><span>Discount:</span><span id="review-discount" class="text-success">-$0.00</span></div>
+              <div class="breakdown-row"><span>Shipping:</span><span id="review-shipping">Free</span></div>
+              <div class="breakdown-row"><span>Tax (8%):</span><span id="review-tax">$0.00</span></div>
+              <div class="breakdown-row total-row"><span>Total Due:</span><span id="review-total" class="cart-total-amount">$0.00</span></div>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" onclick="goToCheckoutStep(2)">← Back</button>
+            <button type="button" id="place-order-btn" class="btn btn-success btn-lg" onclick="executePlaceOrder()">
+              <span>Confirm &amp; Place Order ($<span id="place-order-total">0.00</span>)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Confirmation Modal -->
+  <div id="order-success-modal" class="modal-overlay hidden" onclick="handleModalOverlayClick(event, 'order-success-modal')">
+    <div class="modal-dialog success-modal-dialog">
+      <div class="success-icon-wrap">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h2>Thank You for Your Order!</h2>
+      <p class="order-id-announce">Order <strong id="success-order-id">ORD-0000</strong> has been confirmed.</p>
+      
+      <!-- Timeline visualization -->
+      <div class="order-status-card">
+        <div class="status-badge-wrap">
+          <span class="status-pill status-processing" id="success-order-status">Processing</span>
+          <span class="order-date-label">Estimated Delivery: <strong id="success-delivery-date">In 3-4 Days</strong></span>
+        </div>
+        
+        <div class="timeline-stepper" id="success-timeline">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <button class="btn btn-primary" onclick="printReceipt()">Print / Save Invoice</button>
+        <button class="btn btn-outline" onclick="closeOrderSuccessModal()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tracker Modal -->
+  <div id="track-order-modal" class="modal-overlay hidden" onclick="handleModalOverlayClick(event, 'track-order-modal')">
+    <div class="modal-dialog track-modal-dialog">
+      <button class="modal-close-btn" onclick="closeOrderTrackerModal()">&times;</button>
+      <h3>Track Your Package</h3>
+      <p class="text-muted">Enter your Order ID (e.g. ORD-9281, ORD-9282) to track live shipment status.</p>
+      
+      <div class="track-input-group">
+        <input type="text" id="track-order-id-input" placeholder="e.g. ORD-9281" value="ORD-9281">
+        <button class="btn btn-primary" onclick="trackOrderSubmit()">Track</button>
+      </div>
+
+      <div id="track-result-container" class="track-result hidden">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlist-modal" class="modal-overlay hidden" onclick="handleModalOverlayClick(event, 'wishlist-modal')">
+    <div class="modal-dialog wishlist-modal-dialog">
+      <button class="modal-close-btn" onclick="closeWishlistModal()">&times;</button>
+      <h3>My Wishlist (<span id="wishlist-count">0</span>)</h3>
+      <div id="wishlist-items-container" class="wishlist-items-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin: Add Product Modal -->
+  <div id="add-product-modal" class="modal-overlay hidden" onclick="handleModalOverlayClick(event, 'add-product-modal')">
+    <div class="modal-dialog add-product-dialog">
+      <button class="modal-close-btn" onclick="closeAddProductModal()">&times;</button>
+      <h3 id="product-form-modal-title">Add New Product</h3>
+      <form id="add-product-form" onsubmit="handleProductFormSubmit(event)">
+        <input type="hidden" id="edit-prod-id" value="">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Title *</label>
+            <input type="text" id="new-prod-title" required placeholder="e.g. Quantum Wireless Earbuds">
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="new-prod-category" required>
+              <option value="electronics">Electronics</option>
+              <option value="fashion">Fashion &amp; Apparel</option>
+              <option value="home">Home &amp; Living</option>
+              <option value="accessories">Accessories</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label>Price ($) *</label>
+            <input type="number" step="0.01" id="new-prod-price" required placeholder="99.99">
+          </div>
+          <div class="form-group">
+            <label>Original Price ($)</label>
+            <input type="number" step="0.01" id="new-prod-original-price" placeholder="129.99">
+          </div>
+          <div class="form-group">
+            <label>Inventory Stock *</label>
+            <input type="number" id="new-prod-stock" required placeholder="25" value="20">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Image URL (Unsplash or CDN)</label>
+          <input type="url" id="new-prod-image" placeholder="https://images.unsplash.com/photo-..." value="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80">
+        </div>
+        <div class="form-group">
+          <label>Product Description</label>
+          <textarea id="new-prod-desc" rows="3" placeholder="Enter high-impact product description..."></textarea>
+        </div>
+        <div class="form-row">
+          <label class="filter-checkbox">
+            <input type="checkbox" id="new-prod-bestseller">
+            <span>Mark as Best Seller Badge</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" id="new-prod-featured" checked>
+            <span>Show on Homepage Spotlight</span>
+          </label>
+        </div>
+        <div class="modal-actions mt-3">
+          <button type="button" class="btn btn-outline" onclick="closeAddProductModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-product-submit-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="brand-group">
+          <div class="brand-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </div>
+          <span class="brand-name">ShopSphere</span>
+        </div>
+        <p class="footer-desc">Curating next-generation electronics, elevated lifestyle essentials, and modern daily gear.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#electronics" onclick="selectCategory('electronics')">Electronics</a>
+        <a href="#fashion" onclick="selectCategory('fashion')">Fashion &amp; Apparel</a>
+        <a href="#home" onclick="selectCategory('home')">Home &amp; Living</a>
+        <a href="#accessories" onclick="selectCategory('accessories')">Accessories</a>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <a href="#track" onclick="openOrderTrackerModal()">Track Shipment</a>
+        <a href="#wishlist" onclick="openWishlistModal()">Wishlist</a>
+        <a href="#returns">Returns &amp; Warranty</a>
+        <a href="#faq">Frequently Asked Questions</a>
+      </div>
+      <div class="footer-col">
+        <h4>Demo Coupons</h4>
+        <p><span class="promo-pill">SAVE10</span> 10% off any order</p>
+        <p><span class="promo-pill">SUPER20</span> 20% off > $100</p>
+        <p><span class="promo-pill">FREESHIP</span> Free standard shipping</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <span>© 2026 ShopSphere Inc. All rights reserved.</span>
+        <span>Built with Native High-Performance Node.js &amp; Modern Web Architecture</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

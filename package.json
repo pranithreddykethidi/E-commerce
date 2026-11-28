@@ -1,0 +1,21 @@
+{
+  "name": "shopsphere",
+  "version": "1.0.0",
+  "description": "Next-Gen E-Commerce Platform with Native High-Performance Node.js Backend and Reactive Storefront",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node data/seed.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "storefront",
+    "shopping-cart",
+    "admin-dashboard",
+    "rest-api",
+    "order-tracking"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}

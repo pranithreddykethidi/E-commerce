@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSphere | E-Commerce Store (HTML, CSS, JS &amp; REST API)</title>
+  <!-- Main CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ================= TOP ANNOUNCEMENT BAR ================= -->
+  <div class="top-bar">
+    <div class="container top-bar-flex">
+      <span>🔥 Use code <strong class="pill">SAVE10</strong> for 10% off or <strong class="pill">SUPER20</strong> over $100! Free shipping on orders over $50.</span>
+      <div class="top-links">
+        <a href="#wishlist" id="top-wishlist-link">Wishlist (<span id="top-wishlist-count">0</span>)</a>
+        <span>•</span>
+        <a href="#track" id="top-track-link">Track Order</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="container nav-flex">
+      <!-- Logo -->
+      <div class="logo-group" id="logo-btn">
+        <div class="logo-icon">🛒</div>
+        <div>
+          <span class="logo-title">ShopSphere</span>
+          <span class="logo-subtitle">REST API STORE</span>
+        </div>
+      </div>
+
+      <!-- Search Input (REST API Search) -->
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search products (e.g. phone, perfume, laptop)...">
+        <button id="clear-search-btn" class="clear-search hidden">&times;</button>
+      </div>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Wishlist Button -->
+        <button class="nav-icon-btn" id="open-wishlist-btn" title="View Wishlist">
+          ❤️
+          <span class="badge" id="wishlist-badge">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button class="cart-btn" id="open-cart-btn">
+          <span>🛍️ Cart</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+          <span class="cart-total-header" id="nav-cart-total">$0.00</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO BANNER ================= -->
+  <section class="hero-banner">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="tag">REST API POWERED PROJECT</span>
+        <h1>Curated Modern Gear &amp; Everyday Essentials.</h1>
+        <p>A pure <strong>HTML5, CSS3, and JavaScript</strong> e-commerce application integrating asynchronous <strong>REST APIs</strong> using <code>fetch()</code>, dynamic filtering, coupon discounts, and persistent state.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" id="shop-now-btn">Browse Products ↓</button>
+          <button class="btn btn-outline" id="deal-shortcut-btn">Active Coupons</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img id="hero-feature-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Spotlight Product">
+        <div class="hero-card-meta">
+          <span class="badge-spotlight">Featured Deal</span>
+          <h4>Wireless ANC Studio Headphones</h4>
+          <span class="price">$199.99 <del>$249.99</del></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORY FILTER BAR (Fetched via REST API) ================= -->
+  <section class="categories-bar">
+    <div class="container">
+      <div class="cat-scroll" id="categories-container">
+        <!-- Categories loaded dynamically from REST API -->
+        <button class="cat-btn active" data-category="all">All Items</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN STORE & PRODUCT GRID ================= -->
+  <main class="store-section">
+    <div class="container store-layout">
+
+      <!-- Left Sidebar: Filters -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h3>Filters</h3>
+          <button id="reset-filters-btn" class="text-btn">Reset All</button>
+        </div>
+
+        <!-- Price Filter -->
+        <div class="filter-block">
+          <label class="filter-label">Max Price: <strong id="price-val-label">$1500</strong></label>
+          <input type="range" id="price-slider" min="10" max="1500" step="10" value="1500">
+          <div class="slider-ticks">
+            <span>$10</span>
+            <span>$750</span>
+            <span>$1500</span>
+          </div>
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="filter-block">
+          <label class="filter-label">Customer Rating</label>
+          <div class="radio-group">
+            <label><input type="radio" name="rating-filter" value="0" checked> All Ratings</label>
+            <label><input type="radio" name="rating-filter" value="4.5"> 4.5 ★ &amp; above</label>
+            <label><input type="radio" name="rating-filter" value="4.0"> 4.0 ★ &amp; above</label>
+            <label><input type="radio" name="rating-filter" value="3.5"> 3.5 ★ &amp; above</label>
+          </div>
+        </div>
+
+        <!-- In-Stock Filter -->
+        <div class="filter-block">
+          <label class="filter-label">Availability</label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="instock-checkbox"> In Stock Only
+          </label>
+        </div>
+
+        <!-- Coupon Shortcuts -->
+        <div class="coupon-box">
+          <h4>🎟️ Available Coupons</h4>
+          <div class="coupon-code-pill" onclick="applyCouponShortcut('SAVE10')">
+            <strong>SAVE10</strong>
+            <span>10% off any order</span>
+          </div>
+          <div class="coupon-code-pill" onclick="applyCouponShortcut('SUPER20')">
+            <strong>SUPER20</strong>
+            <span>20% off over $100</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main: Products Catalog -->
+      <div class="catalog-content">
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <span class="count-text">Showing <strong id="product-count">0</strong> products</span>
+          <div class="sort-box">
+            <label for="sort-dropdown">Sort by:</label>
+            <select id="sort-dropdown">
+              <option value="default">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading-spinner" class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Fetching products from REST API...</p>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="products-grid">
+          <!-- Dynamically populated by script.js using fetch() -->
+        </div>
+
+        <!-- Empty Results -->
+        <div id="no-products" class="no-products hidden">
+          <div class="empty-icon">🔍</div>
+          <h3>No products match your criteria</h3>
+          <p>Try clearing filters or searching for something else.</p>
+          <button class="btn btn-primary" onclick="resetAllFilters()">Clear Filters</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= SLIDE-OUT CART DRAWER ================= -->
+  <div id="cart-overlay" class="drawer-overlay hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="drawer-header">
+      <h3>Your Shopping Cart (<span id="drawer-count">0</span>)</h3>
+      <button id="close-cart-btn" class="close-btn">&times;</button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-bar-box">
+      <div id="shipping-bar-text" class="shipping-bar-text">Add $50 more for FREE shipping!</div>
+      <div class="progress-bg">
+        <div id="shipping-progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-list" class="cart-items-list">
+      <!-- Items dynamically injected here -->
+    </div>
+
+    <!-- Empty Cart State -->
+    <div id="cart-empty-view" class="cart-empty hidden">
+      <div class="cart-empty-icon">🛒</div>
+      <h4>Your cart is empty</h4>
+      <p>Browse our catalog and add something awesome!</p>
+    </div>
+
+    <!-- Cart Footer / Summary -->
+    <div id="cart-footer" class="drawer-footer">
+      <!-- Promo Code Section -->
+      <div class="promo-input-row">
+        <input type="text" id="coupon-input" placeholder="Coupon code (SAVE10)">
+        <button id="apply-coupon-btn" class="btn btn-outline btn-sm">Apply</button>
+      </div>
+      <div id="applied-coupon-msg" class="applied-coupon-msg hidden">
+        <span id="coupon-label"></span>
+        <button id="remove-coupon-btn">&times;</button>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="cost-rows">
+        <div class="cost-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cost-row discount-row hidden" id="discount-row">
+          <span>Discount</span>
+          <span id="cart-discount" class="text-green">-$0.00</span>
+        </div>
+        <div class="cost-row">
+          <span>Shipping</span>
+          <span id="cart-shipping">$0.00</span>
+        </div>
+        <div class="cost-row">
+          <span>Estimated Tax (8%)</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="cost-row total-row">
+          <span>Total</span>
+          <span id="cart-grand-total" class="total-price">$0.00</span>
+        </div>
+      </div>
+
+      <button id="proceed-checkout-btn" class="btn btn-primary btn-block">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- ================= PRODUCT QUICK VIEW MODAL ================= -->
+  <div id="quickview-modal" class="modal-backdrop hidden">
+    <div class="modal-box modal-lg">
+      <button id="close-modal-btn" class="modal-close">&times;</button>
+      <div id="quickview-content" class="quickview-layout">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CHECKOUT MODAL ================= -->
+  <div id="checkout-modal" class="modal-backdrop hidden">
+    <div class="modal-box checkout-box">
+      <button id="close-checkout-btn" class="modal-close">&times;</button>
+      <h2>Checkout &amp; Place Order</h2>
+      <p class="subtitle">Complete your shipping and payment information.</p>
+
+      <form id="checkout-form" onsubmit="handlePlaceOrder(event)">
+        <!-- Customer Info -->
+        <h4 class="form-section-title">1. Shipping Address</h4>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="cust-name" required placeholder="John Doe" value="Alex Morgan">
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="cust-email" required placeholder="john@example.com" value="alex.morgan@example.com">
+          </div>
+          <div class="form-group span-2">
+            <label>Delivery Address *</label>
+            <input type="text" id="cust-address" required placeholder="123 Main St, Apt 4B" value="452 University Ave">
+          </div>
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" id="cust-city" required placeholder="New York" value="San Francisco">
+          </div>
+          <div class="form-group">
+            <label>Postal / Zip Code *</label>
+            <input type="text" id="cust-zip" required placeholder="10001" value="94107">
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <h4 class="form-section-title">2. Payment Method</h4>
+        <div class="payment-options">
+          <label class="pay-option">
+            <input type="radio" name="pay-method" value="Credit Card" checked>
+            <span>💳 Credit / Debit Card</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="pay-method" value="UPI / QR">
+            <span>📱 UPI / Instant Pay</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="pay-method" value="Cash on Delivery">
+            <span>💵 Cash on Delivery</span>
+          </label>
+        </div>
+
+        <!-- Summary in Checkout -->
+        <div class="checkout-summary-box">
+          <div class="cost-row">
+            <span>Order Total:</span>
+            <strong id="checkout-summary-total">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="cancel-checkout-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="confirm-order-btn">Confirm &amp; Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ORDER CONFIRMATION MODAL ================= -->
+  <div id="order-confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-box confirm-box">
+      <div class="success-icon">✓</div>
+      <h2>Order Confirmed!</h2>
+      <p class="order-id-text">Order ID: <strong id="confirmed-order-id">ORD-12345</strong></p>
+      
+      <!-- Stepper -->
+      <div class="stepper">
+        <div class="step done">
+          <div class="step-circle">✓</div>
+          <span>Placed</span>
+        </div>
+        <div class="step-line active"></div>
+        <div class="step done">
+          <div class="step-circle">✓</div>
+          <span>Processing</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-circle">3</div>
+          <span>Shipped</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-circle">4</div>
+          <span>Delivered</span>
+        </div>
+      </div>
+
+      <div class="order-receipt-summary" id="receipt-details">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="confirm-actions">
+        <button class="btn btn-outline" onclick="window.print()">Print Receipt</button>
+        <button class="btn btn-primary" id="close-confirm-btn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WISHLIST DRAWER / MODAL ================= -->
+  <div id="wishlist-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button id="close-wishlist-btn" class="modal-close">&times;</button>
+      <h2>My Saved Items (<span id="wishlist-total-count">0</span>)</h2>
+      <div id="wishlist-items-box" class="wishlist-items-box">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TRACK ORDER MODAL ================= -->
+  <div id="track-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button id="close-track-btn" class="modal-close">&times;</button>
+      <h2>Track Your Order</h2>
+      <p class="subtitle">Enter your Order ID (e.g. ORD-9281) to view status:</p>
+      <div class="track-row">
+        <input type="text" id="track-input" placeholder="ORD-XXXX" value="ORD-9281">
+        <button class="btn btn-primary" id="track-submit-btn">Search</button>
+      </div>
+      <div id="track-results-box" class="track-results-box hidden">
+        <!-- Result injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-box" class="toast-box"></div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>🛒 ShopSphere</h3>
+        <p>Built with Pure <strong>HTML, CSS, and Vanilla JavaScript</strong> using standard <strong>REST APIs</strong> and <code>fetch()</code>.</p>
+      </div>
+      <div>
+        <h4>Project Concepts</h4>
+        <ul>
+          <li>Asynchronous JavaScript (fetch, async/await)</li>
+          <li>REST API Integration (GET, POST)</li>
+          <li>DOM Manipulation &amp; Event Listeners</li>
+          <li>LocalStorage State Persistence</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Demo Coupons</h4>
+        <p><code>SAVE10</code> - 10% Off</p>
+        <p><code>SUPER20</code> - 20% Off over $100</p>
+        <p>Free Shipping on orders &gt; $50</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 ShopSphere Project. Built for Web Developer Portfolios.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
